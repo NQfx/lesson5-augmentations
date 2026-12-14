@@ -1,0 +1,4 @@
+Best train loss: 0.0891 (epoch 3)
+Best val loss:   0.3143 (epoch 2)
+Best train acc:  1.0000 (epoch 3)
+Best val acc:    0.9033 (epoch 2)

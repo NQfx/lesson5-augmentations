@@ -12,7 +12,8 @@ root = '../data/train'
 dataset = CustomImageDataset(root, transform=None, target_size=(224, 224))
 
 # Берем одно изображение для демонстрации
-original_img, label = dataset[0]
+original_img, label = dataset[0]        # PIL.Image (transform=None)
+original_tensor = transforms.ToTensor()(original_img)  # PIL -> Tensor для show_*()
 class_names = dataset.get_class_names()
 print(f"Оригинальное изображение, класс: {class_names[label]}")
 
@@ -25,7 +26,7 @@ noise_aug = transforms.Compose([
     AddGaussianNoise(0., 0.2)
 ])
 noise_img = noise_aug(original_img)
-show_single_augmentation(original_img, noise_img, "Гауссов шум")
+show_single_augmentation(original_tensor, noise_img, "Гауссов шум")
 
 # 2. Random Erasing
 erase_aug = transforms.Compose([
@@ -33,7 +34,7 @@ erase_aug = transforms.Compose([
     RandomErasingCustom(p=1.0)
 ])
 erase_img = erase_aug(original_img)
-show_single_augmentation(original_img, erase_img, "Random Erasing")
+show_single_augmentation(original_tensor, erase_img, "Random Erasing")
 
 # 3. CutOut
 cutout_aug = transforms.Compose([
@@ -41,7 +42,7 @@ cutout_aug = transforms.Compose([
     CutOut(p=1.0, size=(32, 32))
 ])
 cutout_img = cutout_aug(original_img)
-show_single_augmentation(original_img, cutout_img, "CutOut")
+show_single_augmentation(original_tensor, cutout_img, "CutOut")
 
 # 4. Solarize
 solarize_aug = transforms.Compose([
@@ -49,7 +50,7 @@ solarize_aug = transforms.Compose([
     Solarize(threshold=128)
 ])
 solarize_img = solarize_aug(original_img)
-show_single_augmentation(original_img, solarize_img, "Solarize")
+show_single_augmentation(original_tensor, solarize_img, "Solarize")
 
 # 5. Posterize
 posterize_aug = transforms.Compose([
@@ -57,7 +58,7 @@ posterize_aug = transforms.Compose([
     Posterize(bits=4)
 ])
 posterize_img = posterize_aug(original_img)
-show_single_augmentation(original_img, posterize_img, "Posterize")
+show_single_augmentation(original_tensor, posterize_img, "Posterize")
 
 # 6. AutoContrast
 autocontrast_aug = transforms.Compose([
@@ -65,7 +66,7 @@ autocontrast_aug = transforms.Compose([
     AutoContrast(p=1.0)
 ])
 autocontrast_img = autocontrast_aug(original_img)
-show_single_augmentation(original_img, autocontrast_img, "AutoContrast")
+show_single_augmentation(original_tensor, autocontrast_img, "AutoContrast")
 
 # 7. Elastic Transform
 elastic_aug = transforms.Compose([
@@ -73,7 +74,7 @@ elastic_aug = transforms.Compose([
     ElasticTransform(p=1.0, alpha=1, sigma=50)
 ])
 elastic_img = elastic_aug(original_img)
-show_single_augmentation(original_img, elastic_img, "Elastic Transform")
+show_single_augmentation(original_tensor, elastic_img, "Elastic Transform")
 
 # Демонстрация стандартных аугментаций torchvision
 print("\n=== Стандартные аугментации torchvision ===")
@@ -98,7 +99,7 @@ for name, aug in standard_augs:
     augmented_imgs.append(aug_img)
     titles.append(name)
 
-show_multiple_augmentations(original_img, augmented_imgs, titles)
+show_multiple_augmentations(original_tensor, augmented_imgs, titles)
 
 # Демонстрация комбинированных аугментаций
 print("\n=== Комбинированные аугментации ===")

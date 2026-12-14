@@ -1,0 +1,11 @@
+transforms.RandomHorizontalFlip(p=0.5),
+transforms.ColorJitter(brightness=0.3, contrast=0.3),
+transforms.RandomGrayscale(p=0.2),
+transforms.RandomRotation(degrees=10),
+lr=5e-4, weight_decay=1e-3
+8 эпох
+
+Best train loss: 0.0200 (epoch 8)
+Best val loss:   0.1526 (epoch 8)
+Best train acc:  1.0000 (epoch 7)
+Best val acc:    0.9500 (epoch 8)

@@ -1,0 +1,6 @@
+transforms.RandomHorizontalFlip(p=0.5),
+5 эпох
+Best train loss: 0.0577 (epoch 4)
+Best val loss:   0.2958 (epoch 5)
+Best train acc:  0.9944 (epoch 3)
+Best val acc:    0.9133 (epoch 5)
