@@ -1,0 +1,6 @@
+без аугментаций
+lr=5e-4, weight_decay=1e-3
+Best train loss: 0.0093 (epoch 8)
+Best val loss:   0.1885 (epoch 8)
+Best train acc:  1.0000 (epoch 4)
+Best val acc:    0.9350 (epoch 8)
